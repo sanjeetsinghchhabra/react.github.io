@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>React Further Reading</title>
+<style>
+:root {
+  --bg: #ffffff; --card: #f6f7f9; --text: #1a1d23; --muted: #5d6573; --accent: #0b6bcb; --border: #e2e5ea;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #14161a; --card: #1d2026; --text: #eceef2; --muted: #9aa3b2; --accent: #6cb4ff; --border: #2c3038; }
+}
+:root[data-theme="dark"] { --bg: #14161a; --card: #1d2026; --text: #eceef2; --muted: #9aa3b2; --accent: #6cb4ff; --border: #2c3038; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { margin: 0 0 6px; font-size: 1.8rem; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+a.item { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-decoration: none; color: inherit; }
+a.item:hover { border-color: var(--accent); }
+.title { font-weight: 600; color: var(--accent); }
+.topic { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+.url { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Further reading</h1>
+  <p class="sub">Links for more information on React.</p>
+  <ul id="list"></ul>
+</main>
+<script>
+var links = [
+  ["React", "Official React home and documentation", "https://facebook.github.io/react"],
+  ["Introducing Hooks", "Intro to Hooks: state and lifecycle in function components", "https://reactjs.org/docs/hooks-intro.html"],
+  ["React Fiber Architecture", "How React’s Fiber reconciliation engine works", "https://github.com/acdlite/react-fiber-architecture"],
+  ["React v16.0", "Release notes for React 16", "https://reactjs.org/blog/2017/09/26/react-v16.0.html"],
+  ["Update on Async Rendering", "Async rendering plans and lifecycle changes", "https://reactjs.org/blog/2018/03/27/update-on-async-rendering.html"],
+  ["Context", "Sharing data through the tree without passing props", "https://reactjs.org/docs/context.html"],
+  ["Fragments", "Returning multiple elements without extra DOM nodes", "https://reactjs.org/docs/fragments.html"],
+  ["Portals", "Rendering children into a different DOM node", "https://reactjs.org/docs/portals.html"],
+  ["Error Boundaries", "Catching and handling errors in the component tree", "https://reactjs.org/docs/error-boundaries.html"],
+  ["What’s New With Server-Side Rendering in React 16", "Server-side rendering improvements in React 16", "https://hackernoon.com/whats-new-with-server-side-rendering-in-react-16-9b0d78585d67"],
+  ["ReactDOMServer", "API for rendering components to static markup on the server", "https://reactjs.org/docs/react-dom-server.html"]
+];
+var ul = document.getElementById("list");
+links.forEach(function (l) {
+  var li = document.createElement("li");
+  var a = document.createElement("a");
+  a.className = "item"; a.href = l[2]; a.target = "_blank"; a.rel = "noopener noreferrer";
+  var t = document.createElement("div"); t.className = "title"; t.textContent = l[0];
+  var p = document.createElement("div"); p.className = "topic"; p.textContent = l[1];
+  var u = document.createElement("div"); u.className = "url"; u.textContent = l[2];
+  a.appendChild(t); a.appendChild(p); a.appendChild(u);
+  li.appendChild(a); ul.appendChild(li);
+});
+</script>
+</body>
+</html>
